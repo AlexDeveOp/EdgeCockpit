@@ -1,0 +1,28 @@
+name: Bug / Fallo
+description: Something doesn't work / Algo no funciona
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Don't include your telemetry passphrase, player name or other private data.
+        No incluyas tu contraseña de telemetría, tu nombre de jugador ni otros datos privados.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect? / ¿Qué pasa y qué esperabas?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / Pasos para repetirlo
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions / Versiones
+      description: EdgeCockpit, Stream Deck, iCUE, Star Citizen, Windows
+    validations:
+      required: true

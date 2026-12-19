@@ -1,8 +1,14 @@
 version: 2
 updates:
   - package-ecosystem: cargo
-    directory: /
+    directories: ["/", "/deckview"]
     schedule: { interval: monthly }
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
+    groups:
+      actions:
+        patterns: ["*"]

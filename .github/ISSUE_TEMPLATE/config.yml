@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem / Problema de seguridad
+    url: https://github.com/AlexDeveOp/EdgeCockpit/security/advisories/new
+    about: Report it in private / Avisa en privado
+  - name: The official StarDeck plugin / El plugin oficial StarDeck
+    url: https://github.com/cig-oss/sc-stardeck-plugin
+    about: This fork is unofficial / Este fork no es oficial
