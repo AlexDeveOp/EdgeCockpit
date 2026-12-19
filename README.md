@@ -33,6 +33,11 @@ Early development. There are no releases yet.
 - [x] Panel, editor and widget in English and Spanish
 - [ ] Key labels and action settings in Spanish
 
+## Install
+
+Follow the **[installation and setup guide](docs/INSTALL.md)**: telemetry, plugin, widget, editor and what to do
+if something fails.
+
 ## Requirements
 
 - Windows 10 or later.

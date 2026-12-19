@@ -33,6 +33,11 @@ En desarrollo. Todavía no hay versiones publicadas.
 - [x] Panel, editor y widget en español e inglés
 - [ ] Textos de las teclas y ajustes de las acciones en español
 
+## Instalación
+
+Sigue la **[guía de instalación y configuración](docs/INSTALL.es.md)**: telemetría, plugin, widget, editor y qué
+hacer si algo falla.
+
 ## Requisitos
 
 - Windows 10 o posterior.
