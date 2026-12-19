@@ -96,6 +96,7 @@ botones giran (`‹` `›`) y pulsan (`●`) el dial.
 | Se rechaza la conexión | Escribe la contraseña de la telemetría, que está en las opciones del juego, en **Global Plugin Settings**. El panel y tu Stream Deck tienen cada uno la suya. |
 | DEBUG OFF en la tecla Game | Necesita la línea `server.game.telemetry.debug.displayinfo = 1` en `user.cfg`. |
 | El widget pide abrir la app Stream Deck | Ábrela y comprueba que EdgeCockpit está instalado. Puede que otro programa use el puerto 2950; el panel arranca como mucho 15 segundos después de que quede libre. |
+| Stream Deck pide instalar un perfil cada vez que entras o sales de una nave | Lo pide el plugin oficial StarDeck, si rechazaste su perfil. En una tecla suya, abre **Global Plugin Settings > Profiles** y desmarca ese dispositivo, o apaga **Auto switch**. |
 | El widget solo ofrece el tamaño S o M | Otro widget ocupa el hueco de al lado: muévelo o quítalo. |
 
 ¿Sigue sin ir? [Abre un issue](https://github.com/AlexDeveOp/EdgeCockpit/issues/new/choose), sin tu

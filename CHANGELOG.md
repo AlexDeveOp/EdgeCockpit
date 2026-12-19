@@ -23,6 +23,7 @@ Based on [StarDeck v1.0.1](https://github.com/cig-oss/sc-stardeck-plugin/release
 - New name, plugin identifier, profile names and emblem, so that it installs next to StarDeck.
 - B612 Mono (SIL Open Font License) replaces Audimat Mono, whose license isn't confirmed. The "Mono"
   font options keep their saved values.
+- If you decline the plugin's profile, it stops asking at every change of seat. **Install** asks again.
 
 ### Removed
 

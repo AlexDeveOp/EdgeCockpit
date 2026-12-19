@@ -201,10 +201,36 @@ async fn walking_to_a_pilot_seat_switches_twice_in_order() {
     let mut app = FakeApp::start_with_devices(&[(DEVICE_A, DEVICE_TYPE_PLUS)]).await;
     app.send_global_settings_json(settings(&game.addr().to_string(), true))
         .await;
-    app.will_appear(STATUS, KEY, json!({})).await;
+    let (profile, mining) = page_target(DeviceType(DEVICE_TYPE_PLUS), "Mining")
+        .expect("the Stream Deck + is switchable");
+    app.will_appear(
+        STATUS,
+        KEY,
+        json!({ "sd_profile": profile, "sd_page": mining }),
+    )
+    .await;
 
     let seen = app.collect_for(Duration::from_millis(4000)).await;
     assert_eq!(switches(&seen), vec![plus_on("On Foot"), plus_on("Flight")]);
+
+    app.shutdown().await;
+}
+
+#[tokio::test]
+async fn a_declined_profile_is_not_asked_for_again_at_the_next_seat() {
+    let held = 70;
+    let mut frames: Vec<TelemetryStreamResponse> =
+        std::iter::repeat_with(on_foot).take(held).collect();
+    frames.push(piloting());
+
+    let game = game_holding(frames).await;
+    let mut app = FakeApp::start_with_devices(&[(DEVICE_A, DEVICE_TYPE_PLUS)]).await;
+    app.send_global_settings_json(settings(&game.addr().to_string(), true))
+        .await;
+    app.will_appear(STATUS, KEY, json!({})).await;
+
+    let seen = app.collect_for(Duration::from_millis(4000)).await;
+    assert_eq!(switches(&seen), vec![plus_on("On Foot")]);
 
     app.shutdown().await;
 }

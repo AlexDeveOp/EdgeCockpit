@@ -108,6 +108,8 @@ struct Deck {
     warned: bool,
     /// Live placements from the deck's profile; zero means the deck shows another profile.
     placements: usize,
+    /// Switches sent since a page of the deck's profile last appeared.
+    unanswered: u8,
 }
 
 #[derive(Debug)]
@@ -270,6 +272,7 @@ impl ProfileSupervisor {
                 force: false,
                 warned: false,
                 placements: 0,
+                unanswered: 0,
             },
         );
         true
@@ -431,6 +434,18 @@ impl ProfileSupervisor {
             deck.manual = None;
             if let Some(target) = resolved {
                 if deck.shown != Some(target) {
+                    // The app asks to install a profile it lacks on every switch to it. After a no,
+                    // wait until the profile appears or the player presses Install.
+                    let tries = if self.installed.contains(device) {
+                        2
+                    } else {
+                        1
+                    };
+                    if deck.placements == 0 && deck.unanswered >= tries {
+                        deck.force = true;
+                        continue;
+                    }
+                    deck.unanswered += 1;
                     deck.shown = Some(target);
                     decision.switches.push(Switch {
                         device: device.clone(),
@@ -462,6 +477,7 @@ fn on_foot_page(rules: &SwitchRules, profile: &DeckProfile) -> Target {
 }
 
 fn mark_switched(deck: &mut Deck, target: Target) {
+    deck.unanswered = 1;
     deck.shown = Some(target);
     deck.manual = None;
 }
@@ -536,6 +552,7 @@ impl ProfileSupervisor {
             return PageNote::default();
         }
         deck.placements += 1;
+        deck.unanswered = 0;
         let page_changed = note_shown(deck, profile, placed.page, now);
         PageNote {
             page_changed,
@@ -695,7 +712,17 @@ mod tests {
     const SALVAGE: Target = ("EdgeCockpit Full", 7);
     const SCANNING: Target = ("EdgeCockpit Full", 8);
 
+    /// Decks that show their profile, so every switch is answered.
     fn supervisor_with(decks: &[(&str, DeviceType)]) -> ProfileSupervisor {
+        let mut supervisor = elsewhere(decks);
+        for deck in supervisor.decks.values_mut() {
+            deck.placements = 1;
+        }
+        supervisor
+    }
+
+    /// Decks that show another profile, or don't have theirs.
+    fn elsewhere(decks: &[(&str, DeviceType)]) -> ProfileSupervisor {
         let mut supervisor = ProfileSupervisor {
             profiles: TEST_PROFILES,
             ..ProfileSupervisor::default()
@@ -778,6 +805,42 @@ mod tests {
             .iter()
             .filter_map(|context| supervisor.observe(context, now))
             .collect()
+    }
+
+    #[test]
+    fn a_declined_profile_is_asked_for_once_until_it_appears() {
+        let mut supervisor = elsewhere(&[(DECK_A, FULL)]);
+        let seats = [flying(), walking(), flying(), walking()];
+        assert_eq!(targets(&observe_all(&mut supervisor, &seats)), [FLIGHT]);
+
+        let placed = PlacedPage {
+            profile: FLIGHT.0.to_owned(),
+            page: FLIGHT.1,
+        };
+        supervisor.note_page(DECK_A, &placed, Instant::now());
+        assert_eq!(
+            targets(&observe_all(&mut supervisor, &[walking(), flying()])),
+            [ON_FOOT, FLIGHT],
+            "it goes to the page for now, and on from there"
+        );
+    }
+
+    #[test]
+    fn a_deleted_profile_stops_being_asked_for() {
+        let mut supervisor = elsewhere(&[(DECK_A, FULL)]);
+        supervisor.set_installed(BTreeSet::from([DECK_A.to_owned()]));
+        let seats = [flying(), walking(), flying(), walking(), flying()];
+        assert_eq!(
+            targets(&observe_all(&mut supervisor, &seats)),
+            [FLIGHT, ON_FOOT]
+        );
+    }
+
+    #[test]
+    fn declining_after_install_is_the_last_word() {
+        let mut supervisor = elsewhere(&[(DECK_A, FULL)]);
+        assert_eq!(supervisor.install_switches().len(), 1);
+        assert!(observe_all(&mut supervisor, &[flying(), walking(), flying()]).is_empty());
     }
 
     fn targets(decisions: &[Decision]) -> Vec<Target> {
@@ -1731,7 +1794,7 @@ mod tests {
     }
 
     fn launched(decks: &[(&str, DeviceType)]) -> ProfileSupervisor {
-        let mut supervisor = supervisor_with(decks);
+        let mut supervisor = elsewhere(decks);
         supervisor.set_installed(decks.iter().map(|(id, _)| (*id).to_owned()).collect());
         supervisor
     }
@@ -1790,7 +1853,7 @@ mod tests {
 
     #[test]
     fn a_launch_skips_and_reports_a_deck_not_known_to_be_installed() {
-        let mut supervisor = supervisor_with(&[(DECK_A, FULL), (DECK_B, FULL), ("odd", UNKNOWN)]);
+        let mut supervisor = elsewhere(&[(DECK_A, FULL), (DECK_B, FULL), ("odd", UNKNOWN)]);
         supervisor.set_installed(decks(&[DECK_A]));
         let plan = supervisor.launch_switches();
         assert_eq!(launch_targets(&plan), vec![(DECK_A, ON_FOOT)]);
