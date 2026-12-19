@@ -54,7 +54,7 @@ quick-xml = "0.42"
 resvg = { version = "=0.48.1", default-features = false, features = ["text", "raster-images"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
+sha2 = "0.11"
 # Glyph advances for the label width backstop. Same version `resvg` resolves, so there is one copy.
 skrifa = "0.44"
 # Finds the running game's exe; `system` alone covers the process list.
