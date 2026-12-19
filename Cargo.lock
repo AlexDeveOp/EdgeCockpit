@@ -1535,7 +1535,7 @@ name = "sc-streamdeck"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "base64 0.22.1",
+ "base64 0.23.1",
  "clap",
  "enigo",
  "futures-util",
@@ -2620,7 +2620,7 @@ name = "xtask"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "base64 0.22.1",
+ "base64 0.23.1",
  "clap",
  "freetype-rs",
  "harfrust",

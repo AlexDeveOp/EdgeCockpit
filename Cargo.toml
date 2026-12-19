@@ -28,7 +28,7 @@ sd-protocol = { path = "crates/sd-protocol" }
 sc-streamdeck = { path = "crates/sc-streamdeck" }
 
 anyhow = "1"
-base64 = "0.22"
+base64 = "0.23"
 bytes = "1"
 clap = { version = "4", features = ["derive", "env"] }
 futures-util = "0.3"
