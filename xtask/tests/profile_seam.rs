@@ -83,7 +83,7 @@ fn archive(path: &Path) -> BTreeMap<String, Vec<u8>> {
         if file.is_dir() {
             continue;
         }
-        let name = file.name().to_owned();
+        let name = file.name().expect("an entry name").into_owned();
         let mut contents = Vec::new();
         file.read_to_end(&mut contents)
             .unwrap_or_else(|error| panic!("reading {name} from {}: {error}", path.display()));

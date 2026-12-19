@@ -89,7 +89,8 @@ fn load(path: &Path) -> Result<Profile, String> {
         }
         let mut bytes = Vec::new();
         entry.read_to_end(&mut bytes).map_err(|e| e.to_string())?;
-        entries.insert(entry.name().to_owned(), bytes);
+        let name = entry.name().map_err(|e| e.to_string())?.into_owned();
+        entries.insert(name, bytes);
     }
 
     let top_name = entries

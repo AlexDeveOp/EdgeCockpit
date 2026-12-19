@@ -75,7 +75,7 @@ ttf-parser = "0.25"
 # The nine profile bundles are `.streamDeckProfile` archives. `default-features = false`
 # leaves only the stored method, which is what these archives want anyway: the bytes are mostly
 # PNGs, already compressed, and a stored archive is byte-for-byte reproducible.
-zip = { version = "6", default-features = false }
+zip = { version = "9.0.5", default-features = false }
 # Keyboard shortcuts on key presses (`crates/sc-streamdeck/src/press.rs`), Windows only. No default
 # features: those are the Linux X11 backend, which the plugin never uses.
 enigo = { version = "0.6", default-features = false }

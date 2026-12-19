@@ -189,7 +189,10 @@ mod tests {
         let mut archive =
             zip::ZipArchive::new(std::fs::File::open(&out).expect("opens")).expect("a zip");
         let root = format!("{PLUGIN_UUID}.sdPlugin");
-        let mut names: Vec<String> = archive.file_names().map(str::to_owned).collect();
+        let mut names: Vec<String> = archive
+            .file_names()
+            .map(|name| name.expect("an entry name").into_owned())
+            .collect();
         names.sort();
         assert_eq!(
             names,

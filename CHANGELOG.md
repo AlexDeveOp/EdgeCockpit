@@ -22,3 +22,8 @@ Based on [StarDeck v1.0.1](https://github.com/cig-oss/sc-stardeck-plugin/release
 ### Removed
 
 - The StarDeck emblem, the phone profile and the contributor agreement of Cloud Imperium Games.
+
+### Security
+
+- zip 9.10.0 replaces versions 2 and 6 in the build tools, which had known vulnerabilities. The plugin
+  itself does not contain that library.
