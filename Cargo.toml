@@ -51,7 +51,7 @@ quick-xml = "0.42"
 # Pinned exactly: the golden images are byte-exact, and a rasteriser bump changes pixels.
 # Bumping this is a deliberate act that regenerates the goldens (`UPDATE_GOLDENS=1`).
 # `raster-images` draws a player's PNG meter icon, embedded in the key's SVG.
-resvg = { version = "=0.48.1", default-features = false, features = ["text", "raster-images"] }
+resvg = { version = "=0.51.0", default-features = false, features = ["text", "raster-images"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sha2 = "0.10"
