@@ -62,7 +62,7 @@ thiserror = "2"
 tiny-skia = { version = "0.12", features = ["png-format"] }
 tokio = { version = "1", features = ["full"] }
 tokio-stream = { version = "0.1", features = ["net"] }
-tokio-tungstenite = "0.24"
+tokio-tungstenite = "0.30"
 toml = "0.8"
 tonic = "0.14"
 tower = "0.5"
