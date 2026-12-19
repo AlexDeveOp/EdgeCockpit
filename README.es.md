@@ -2,6 +2,9 @@
 
 [English](README.md) | **Español**
 
+[![CI](https://github.com/AlexDeveOp/EdgeCockpit/actions/workflows/ci.yml/badge.svg)](https://github.com/AlexDeveOp/EdgeCockpit/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/AlexDeveOp/EdgeCockpit/badge)](https://scorecard.dev/viewer/?uri=github.com/AlexDeveOp/EdgeCockpit)
+
 Un plugin de Elgato Stream Deck para Star Citizen que aprovecha toda la **Corsair Xeneon Edge**. Es un
 fork de [StarDeck](https://github.com/cig-oss/sc-stardeck-plugin), de Cloud Imperium Games.
 
