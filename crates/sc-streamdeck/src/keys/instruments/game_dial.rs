@@ -843,11 +843,9 @@ impl Page<'_> {
 
 /// A Unix time in milliseconds as the PC's local clock reads it.
 fn local_time(unix_ms: i64) -> Option<String> {
-    use chrono::TimeZone as _;
-    chrono::Local
-        .timestamp_millis_opt(unix_ms)
-        .single()
-        .map(|time| time.format("%H:%M:%S").to_string())
+    let time = jiff::Timestamp::from_millisecond(unix_ms).ok()?;
+    let local = time.to_zoned_datetime(jiff::tz::TimeZone::system());
+    Some(local.strftime("%H:%M:%S").to_string())
 }
 
 #[cfg(test)]

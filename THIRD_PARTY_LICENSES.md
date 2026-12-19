@@ -1,6 +1,6 @@
 # Third-party licenses
 
-The StarDeck plugin binary, `sc-streamdeck.exe`, contains the
+The EdgeCockpit plugin binary, `sc-streamdeck.exe`, contains the
 third-party Rust crates in this file. The list comes from `Cargo.lock`.
 Build and test dependencies are not in the executable and are not in
 this list.
@@ -35,7 +35,6 @@ The full license and notice texts are in
 | `byteorder-lite` | 0.1.0 | Unlicense OR MIT |
 | `bytes` | 1.12.1 | MIT |
 | `cfg-if` | 1.0.4 | MIT OR Apache-2.0 |
-| `chrono` | 0.4.45 | MIT OR Apache-2.0 |
 | `clap` | 4.6.5 | MIT OR Apache-2.0 |
 | `clap_builder` | 4.6.5 | MIT OR Apache-2.0 |
 | `clap_derive` | 4.6.4 | MIT OR Apache-2.0 |
@@ -67,7 +66,7 @@ The full license and notice texts are in
 | `generic-array` | 0.14.7 | MIT |
 | `getrandom` | 0.2.17 | MIT OR Apache-2.0 |
 | `gif` | 0.14.2 | MIT OR Apache-2.0 |
-| `h2` | 0.4.15 | MIT |
+| `h2` | 0.4.21 | MIT |
 | `harfrust` | 0.12.0 | MIT |
 | `hashbrown` | 0.17.1 | MIT OR Apache-2.0 |
 | `heck` | 0.5.0 | MIT OR Apache-2.0 |
@@ -85,6 +84,11 @@ The full license and notice texts are in
 | `is_terminal_polyfill` | 1.70.2 | MIT OR Apache-2.0 |
 | `itertools` | 0.14.0 | MIT OR Apache-2.0 |
 | `itoa` | 1.0.18 | MIT OR Apache-2.0 |
+| `jiff` | 1.1.1 | Unlicense OR MIT |
+| `jiff-core` | 1.1.1 | Unlicense OR MIT |
+| `jiff-static` | 1.1.1 | Unlicense OR MIT |
+| `jiff-tzdb` | 1.0.0 | Unlicense OR MIT |
+| `jiff-tzdb-platform` | 1.0.0 | Unlicense OR MIT |
 | `kurbo` | 0.13.1 | Apache-2.0 OR MIT |
 | `libc` | 0.2.191 | MIT OR Apache-2.0 |
 | `lock_api` | 0.4.14 | MIT OR Apache-2.0 |
@@ -125,7 +129,7 @@ The full license and notice texts are in
 | `serde` | 1.0.229 | MIT OR Apache-2.0 |
 | `serde_core` | 1.0.229 | MIT OR Apache-2.0 |
 | `serde_derive` | 1.0.229 | MIT OR Apache-2.0 |
-| `serde_json` | 1.0.151 | MIT OR Apache-2.0 |
+| `serde_json` | 1.0.157 | MIT OR Apache-2.0 |
 | `sha1` | 0.10.7 | MIT OR Apache-2.0 |
 | `simd-adler32` | 0.3.10 | MIT |
 | `simplecss` | 0.2.2 | Apache-2.0 OR MIT |
@@ -150,7 +154,7 @@ The full license and notice texts are in
 | `tiny-skia-path` | 0.12.0 | BSD-3-Clause |
 | `tinyvec` | 1.12.0 | Zlib OR Apache-2.0 OR MIT |
 | `tinyvec_macros` | 0.1.1 | MIT OR Apache-2.0 OR Zlib |
-| `tokio` | 1.53.1 | MIT |
+| `tokio` | 1.54.2 | MIT |
 | `tokio-macros` | 2.7.2 | MIT |
 | `tokio-stream` | 0.1.19 | MIT |
 | `tokio-tungstenite` | 0.24.0 | MIT |
@@ -164,7 +168,6 @@ The full license and notice texts are in
 | `tracing-attributes` | 0.1.31 | MIT |
 | `tracing-core` | 0.1.36 | MIT |
 | `try-lock` | 0.2.5 | MIT |
-| `ttf-parser` | 0.25.1 | MIT OR Apache-2.0 |
 | `tungstenite` | 0.24.0 | MIT OR Apache-2.0 |
 | `typenum` | 1.20.1 | MIT OR Apache-2.0 |
 | `unicode-bidi` | 0.3.18 | MIT OR Apache-2.0 |

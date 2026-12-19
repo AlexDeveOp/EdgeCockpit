@@ -3,6 +3,8 @@
 use std::sync::{Arc, LazyLock};
 
 use resvg::usvg::fontdb;
+use skrifa::instance::{LocationRef, Size};
+use skrifa::{charmap::Charmap, metrics::GlyphMetrics, FontRef, MetadataProvider as _};
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash)]
 pub enum Face {
@@ -101,15 +103,14 @@ impl Face {
         METADATA[self.index()].1
     }
 
-    fn parsed(self) -> &'static ttf_parser::Face<'static> {
+    fn parsed(self) -> &'static Advances {
         &FACES[self.index()]
     }
 
     fn own_advance(self, ch: char) -> Option<f32> {
         let face = self.parsed();
-        face.glyph_index(ch)
-            .and_then(|glyph| face.glyph_hor_advance(glyph))
-            .map(|advance| f32::from(advance) / f32::from(face.units_per_em()))
+        let glyph = face.charmap.map(ch)?;
+        Some(face.widths.advance_width(glyph)? / face.units_per_em)
     }
 
     // A character no face has is charged half an em, so an unknown glyph never measures as free.
@@ -171,9 +172,8 @@ impl Face {
     #[must_use]
     pub fn cap_height(self) -> f32 {
         let face = self.parsed();
-        face.capital_height().map_or(0.72, |height| {
-            f32::from(height) / f32::from(face.units_per_em())
-        })
+        face.cap_height
+            .map_or(0.72, |height| height / face.units_per_em)
     }
 
     #[must_use]
@@ -197,8 +197,26 @@ static DATABASE: LazyLock<Arc<fontdb::Database>> = LazyLock::new(|| {
 static METADATA: LazyLock<[(String, u16); COUNT]> =
     LazyLock::new(|| Face::ALL.map(|face| metadata_of(&DATABASE, face)));
 
-static FACES: LazyLock<[ttf_parser::Face<'static>; COUNT]> = LazyLock::new(|| {
-    FONTS.map(|font| ttf_parser::Face::parse(font, 0).expect("a bundled face is a valid font"))
+/// A face's measures in font units.
+struct Advances {
+    charmap: Charmap<'static>,
+    widths: GlyphMetrics<'static>,
+    units_per_em: f32,
+    cap_height: Option<f32>,
+}
+
+static FACES: LazyLock<[Advances; COUNT]> = LazyLock::new(|| {
+    FONTS.map(|bytes| {
+        let font = FontRef::new(bytes).expect("a bundled face is a valid font");
+        let (size, location) = (Size::unscaled(), LocationRef::default());
+        let metrics = font.metrics(size, location);
+        Advances {
+            charmap: font.charmap(),
+            widths: font.glyph_metrics(size, location),
+            units_per_em: f32::from(metrics.units_per_em),
+            cap_height: metrics.cap_height,
+        }
+    })
 });
 
 static DIGIT_CELLS: LazyLock<[f32; COUNT]> = LazyLock::new(|| {

@@ -32,7 +32,7 @@ Sin la segunda línea, las teclas muestran datos pero no pueden enviar acciones.
 ## 3. Instala el plugin
 
 1. Descarga `EdgeCockpit.streamDeckPlugin` de
-   [Releases](https://github.com/AlexDeveOp/EdgeCockpit/releases). Si todavía no hay ninguna,
+   [Releases](https://github.com/AlexDeveOp/EdgeCockpit/releases) o
    [compílalo](../README.es.md#compilar).
 2. Opcional: [verifica la descarga](../SECURITY.md#verify-a-download).
 3. Abre el fichero y acepta la instalación en la app Stream Deck.

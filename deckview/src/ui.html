@@ -507,7 +507,7 @@ applyZoom();
 function appendLog(line) {
   const log = $('log');
   const stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 4;
-  log.append(line + '\n');
+  log.appendChild(document.createTextNode(line + '\n'));
   while (log.childNodes.length > 400) log.removeChild(log.firstChild);
   if (stick) log.scrollTop = log.scrollHeight;
 }

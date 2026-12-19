@@ -6,6 +6,7 @@ use std::rc::Rc;
 
 use anyhow::{anyhow, Context as _, Result};
 use freetype::face::LoadFlag;
+use skrifa::raw::TableProvider as _;
 
 use super::image::{Gray, Rgba};
 
@@ -82,26 +83,25 @@ impl Font {
     /// Shapes as raqm does through hb-ft: FreeType's unhinted advances plus GPOS adjustments.
     fn layout(&self, text: &str) -> Result<Vec<Glyph>> {
         let metrics = self.metrics()?;
-        let shaper = rustybuzz::Face::from_slice(&self.data, 0).context("parsing the font")?;
+        let font = harfrust::FontRef::new(&self.data).context("parsing the font")?;
+        let widths = font.hmtx().context("reading the font's advances")?;
+        let shaper_data = harfrust::ShaperData::new(&font);
+        let shaper = shaper_data.shaper(&font).build();
         let upem = i64::from(self.face.em_size());
         let x_scale = (metrics.x_scale as i64 * upem + (1 << 15)) >> 16;
         let x_mult = (x_scale << 16) / upem;
         let em = |v: i64| (v * x_mult + 32768) >> 16;
 
-        let mut buffer = rustybuzz::UnicodeBuffer::new();
+        let mut buffer = harfrust::UnicodeBuffer::new();
         buffer.push_str(text);
         buffer.guess_segment_properties();
-        let shaped = rustybuzz::shape(&shaper, &[], buffer);
+        let shaped = shaper.shape(buffer, harfrust::ShapeOptions::new());
         Ok(shaped
             .glyph_infos()
             .iter()
             .zip(shaped.glyph_positions())
             .map(|(info, position)| {
-                let units = i64::from(
-                    shaper
-                        .glyph_hor_advance(rustybuzz::ttf_parser::GlyphId(info.glyph_id as u16))
-                        .unwrap_or(0),
-                );
+                let units = i64::from(widths.advance(info.glyph_id.into()).unwrap_or(0));
                 let advance = (mul_div(units, metrics.x_scale as i64, 64) + (1 << 9)) >> 10;
                 let kern = i64::from(position.x_advance) - units;
                 Glyph {

@@ -26,10 +26,11 @@ It installs next to the official plugin and doesn't replace it.
 
 ## Status
 
-Early development. There are no releases yet.
+Early development: 0.1.0 is the first version. Download it from
+[Releases](https://github.com/AlexDeveOp/EdgeCockpit/releases).
 
 - [x] 8x4 profile for the Xeneon Edge
-- [x] Panel with 36 keys and six dials, with its own iCUE widget and editor (in testing)
+- [x] Panel with 36 keys and six dials, with its own iCUE widget and editor
 - [x] Panel, editor and widget in English and Spanish
 - [ ] Key labels and action settings in Spanish
 

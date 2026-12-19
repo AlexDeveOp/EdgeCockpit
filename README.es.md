@@ -26,10 +26,11 @@ Se instala junto al plugin oficial y no lo sustituye.
 
 ## Estado
 
-En desarrollo. Todavía no hay versiones publicadas.
+En desarrollo: la 0.1.0 es la primera versión. Descárgala de
+[Releases](https://github.com/AlexDeveOp/EdgeCockpit/releases).
 
 - [x] Perfil de 8x4 para la Xeneon Edge
-- [x] Panel con 36 teclas y seis diales, con widget de iCUE y editor propios (en pruebas)
+- [x] Panel con 36 teclas y seis diales, con widget de iCUE y editor propios
 - [x] Panel, editor y widget en español e inglés
 - [ ] Textos de las teclas y ajustes de las acciones en español
 

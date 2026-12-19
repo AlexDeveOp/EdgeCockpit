@@ -32,10 +32,10 @@ sd-protocol.workspace = true
 
 anyhow.workspace = true
 base64.workspace = true
-chrono.workspace = true
 clap.workspace = true
 futures-util.workspace = true
 indexmap.workspace = true
+jiff.workspace = true
 parking_lot.workspace = true
 png.workspace = true
 prost.workspace = true
@@ -43,13 +43,13 @@ quick-xml.workspace = true
 resvg.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+skrifa.workspace = true
 sysinfo.workspace = true
 thiserror.workspace = true
 tiny-skia.workspace = true
 tokio = { workspace = true, features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
 tokio-tungstenite.workspace = true
 tonic = { workspace = true, features = ["channel"] }
-ttf-parser.workspace = true
 
 # The danger list is data: `build.rs` turns `assets.toml`'s `hold_to_confirm` flags into a
 # compiled table, so the destructive actions are never named in Rust.

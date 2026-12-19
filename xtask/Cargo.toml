@@ -13,13 +13,14 @@ base64.workspace = true
 clap.workspace = true
 # The key art: text drawn as Pillow drew it, so the pixels match the art it replaced.
 freetype-rs.workspace = true
+harfrust.workspace = true
 png.workspace = true
 serde.workspace = true
 serde_json.workspace = true
+skrifa.workspace = true
 # `brand-art` only: the brand badge is SVG. A rendering library, not a runtime crate, so the
 # rule that codegen builds without the plugin still holds.
 resvg.workspace = true
-rustybuzz.workspace = true
 tiny-skia.workspace = true
 toml.workspace = true
 zip.workspace = true

@@ -5,6 +5,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-19
+
 Based on [StarDeck v1.0.1](https://github.com/cig-oss/sc-stardeck-plugin/releases/tag/v1.0.1).
 
 ### Added
@@ -30,3 +32,8 @@ Based on [StarDeck v1.0.1](https://github.com/cig-oss/sc-stardeck-plugin/release
 
 - zip 9.10.0 replaces versions 2 and 6 in the build tools, which had known vulnerabilities. The plugin
   itself does not contain that library.
+- h2, serde_json, tokio, rustix and pulldown-cmark are up to date, which closes their RustSec advisories.
+- jiff, skrifa and harfrust replace chrono, ttf-parser and rustybuzz, which are no longer maintained.
+
+[Unreleased]: https://github.com/AlexDeveOp/EdgeCockpit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/AlexDeveOp/EdgeCockpit/releases/tag/v0.1.0
