@@ -42,7 +42,7 @@ indexmap = "2"
 # The Game dial's LAST SEEN reads the PC's local clock.
 jiff = "1"
 http-body = "1"
-parking_lot = "0.12"
+parking_lot = "0.13"
 # Unified with the copy `tiny-skia` pulls in. Direct because the key image is encoded at fast
 # compression rather than tiny-skia's default, which costs five times as much per key.
 png = "0.18"
