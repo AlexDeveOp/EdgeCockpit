@@ -2,7 +2,7 @@ version = 1
 
 # First-party code, configuration and documentation.
 [[annotations]]
-path = ["crates/**", "xtask/**", "deckview/**", "tools/**", "profiles/**", "io.github.alexdeveop.edgecockpit.sdPlugin/**", ".cargo/**", "*.toml", "*.md", ".github/**", "*.sh", "Cargo.lock", "NOTICE", ".gitignore", "scripts/**", "THIRD_PARTY_LICENSES.md"]
+path = ["crates/**", "xtask/**", "deckview/**", "tools/**", "profiles/**", "io.github.alexdeveop.edgecockpit.sdPlugin/**", ".cargo/**", "*.toml", "*.md", ".github/**", "*.sh", "Cargo.lock", "NOTICE", ".gitignore", "scripts/**", "widget/**", "THIRD_PARTY_LICENSES.md"]
 SPDX-FileCopyrightText = "Cloud Imperium Games; changes 2026 AlexDeveOp"
 SPDX-License-Identifier = "LicenseRef-StarCitizen-Developer-Terms"
 

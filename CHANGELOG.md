@@ -11,6 +11,9 @@ Based on [StarDeck v1.0.1](https://github.com/cig-oss/sc-stardeck-plugin/release
 
 - "EdgeCockpit Xeneon" profile: the Stream Deck widget of Corsair iCUE gets the 8x4 pages of the
   Stream Deck XL, with its folders and automatic page switching, in place of the 5x3 phone profile.
+- Panel: a virtual Stream Deck + XL with 36 keys and six dials with their touch strip, served by the
+  plugin on this PC, with an iCUE widget and an editor in English and Spanish. It can import layouts
+  made with the official plugin's actions.
 - `scripts/env.sh` and `scripts/setup.sh`, to build on Windows.
 
 ### Changed

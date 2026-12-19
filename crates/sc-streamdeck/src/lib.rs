@@ -23,6 +23,7 @@ pub mod life;
 pub mod log;
 pub mod number;
 pub mod outbound;
+pub mod panel;
 pub mod press;
 pub mod profiles;
 pub mod render;

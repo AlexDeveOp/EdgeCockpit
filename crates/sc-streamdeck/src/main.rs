@@ -1,12 +1,15 @@
-use std::sync::Arc;
+use std::{sync::Arc, time::Duration};
 
 use sc_streamdeck::{
     deck::{spawn_writer, DeckHandle, Plugin},
     log::Logger,
-    outbound,
+    outbound, panel,
 };
 use sd_protocol::PluginArgs;
-use tokio::sync::mpsc::{channel, unbounded_channel};
+use tokio::sync::{
+    mpsc::{channel, unbounded_channel},
+    oneshot,
+};
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
@@ -44,8 +47,14 @@ async fn main() -> anyhow::Result<()> {
     let plugin = Plugin::new(args, deck);
     let coalescer = outbound::spawn(plugin.outbox(), render_tx, Arc::clone(&logger));
 
+    let (stop_panel, stopped) = oneshot::channel();
+    let panel = tokio::spawn(panel::serve(panel::Config::from_env(), logger, stopped));
+
     plugin.request_global_settings();
     let result = plugin.run(events).await;
+
+    let _ = stop_panel.send(());
+    let _ = tokio::time::timeout(Duration::from_secs(2), panel).await;
 
     coalescer.abort();
     writer.abort();

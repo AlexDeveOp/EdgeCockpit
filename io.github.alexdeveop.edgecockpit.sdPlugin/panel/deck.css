@@ -1,0 +1,48 @@
+* { box-sizing: border-box; }
+/* The settings of the iCUE widget change these variables: see theme() in deck.js. */
+:root { --key-bg: #1b1f25; --empty-bg: #0d0f12; --knob-bg: #101823; --line: #2d343d; --line-empty: #1a1e24; --knob-line: #2d3b4d; --knob-text: #8fb3d9; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; color: #dce8f5; font-family: "Segoe UI", sans-serif; user-select: none; -webkit-user-select: none; }
+[hidden] { display: none !important; }
+body.themed, html:has(body.themed) { background: transparent; }
+#deck { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: var(--split); padding: 8px; }
+#deck.stack { flex-direction: column; }
+#keys { display: grid; grid-template-columns: repeat(var(--kcols), var(--key)); grid-auto-rows: var(--key); gap: var(--gap); }
+#dials { display: grid; grid-template-columns: repeat(var(--dcols), var(--dw)); gap: var(--gap); }
+.key, .screen { position: relative; overflow: hidden; background: var(--key-bg); border: 1px solid var(--line); touch-action: none; cursor: pointer; }
+.key { border-radius: 14%; }
+.key.empty, .screen.empty { background: var(--empty-bg); border-color: var(--line-empty); }
+.key img, .screen img { width: 100%; height: 100%; display: block; pointer-events: none; }
+.key.down { transform: scale(.94); }
+.dial { display: flex; flex-direction: column; gap: 4px; }
+.screen { height: calc(var(--dw) / 2); border-radius: 10px; }
+.knob { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; height: var(--ctrl); }
+.knob button { padding: 0; border: 1px solid var(--knob-line); border-radius: 10px; background: var(--knob-bg); color: var(--knob-text); font-size: calc(var(--ctrl) * .6); line-height: 1; touch-action: none; }
+.knob button.down { background: #24476e; color: #fff; }
+.beside #dials { grid-template-columns: repeat(var(--dcols), calc(var(--dw) + var(--ctrl) + 4px)); }
+.beside .dial { flex-direction: row; }
+.beside .screen { width: var(--dw); flex: none; }
+.beside .knob { grid-template-columns: 1fr; width: var(--ctrl); height: calc(var(--dw) / 2); }
+.arranging .key, .arranging .screen { border: 2px dashed #ffd01c; }
+.arranging .knob { opacity: .3; }
+.moving { z-index: 5; opacity: .75; }
+.dial:has(.moving) { z-index: 5; }
+.dial.off .knob { visibility: hidden; }
+.alert::after, .ok::after { content: "!"; position: absolute; inset: 0; display: grid; place-items: center; background: #000a; color: #ffd01c; font: 700 48px "Segoe UI"; }
+.ok::after { content: "\2713"; color: #4cd96a; }
+#notice { pointer-events: none; position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 8px 18px; border-radius: 10px; background: #7a1f1fee; font-size: 18px; }
+#tabs, #panel { display: none; }
+
+/* The editor on the PC */
+.edit #tabs { position: absolute; inset: 0 440px auto 0; height: 52px; display: flex; gap: 6px; align-items: center; padding: 0 12px; background: #0d1117; overflow-x: auto; }
+.edit #deck { inset: 52px 440px 0 0; }
+.edit #panel { position: absolute; inset: 0 0 0 auto; width: 440px; display: flex; flex-direction: column; background: #161b22; border-left: 1px solid #2d343d; }
+#tabs button, #panel button, #panel select { padding: 7px 12px; border: 1px solid #34404e; border-radius: 8px; background: #1c2530; color: inherit; font: inherit; cursor: pointer; }
+#tabs button.on { background: #2b6cb0; border-color: #4aa3ff; }
+#bar { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 12px; }
+#title { grid-column: 1 / 3; }
+#help { margin: 0; padding: 0 12px 10px; color: #93a4b7; font-size: 13px; }
+#pi { flex: 1; width: 100%; border: 0; background: #2d2d2d; }
+#panel footer { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding: 10px 12px; }
+.sel { outline: 3px solid #4aa3ff; outline-offset: 2px; }
+.key.drop, .screen.drop { border-style: solid; }
+.drop { outline: 3px dashed #ffd01c; }

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EdgeCockpit panel</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body>
+<nav id="tabs"></nav>
+<main id="deck"><section id="keys"></section><section id="dials"></section></main>
+<aside id="panel">
+  <div id="bar">
+    <strong id="title"></strong>
+    <select id="action" data-label="action" hidden></select>
+    <button id="clear" data-text="clear" hidden></button>
+  </div>
+  <p id="help" data-text="help"></p>
+  <iframe id="pi" title="Action settings" data-label="inspector" hidden></iframe>
+  <footer>
+    <button id="export" data-text="export"></button>
+    <button id="import" data-text="import"></button>
+    <button id="reset" data-text="reset"></button>
+    <select id="language" data-label="language">
+      <option value="auto" data-text="auto"></option>
+      <option value="es">Español</option>
+      <option value="en">English</option>
+    </select>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </footer>
+</aside>
+<div id="notice" hidden></div>
+<script src="deck.js"></script>
+</body>
+</html>

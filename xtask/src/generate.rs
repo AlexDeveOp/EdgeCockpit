@@ -9,7 +9,7 @@ use zip::write::{SimpleFileOptions, ZipWriter};
 
 use crate::catalog::Catalog;
 use crate::{
-    action_icons, actions_js, ann, assets, assistant, fields_js, icons, manifest, pi_html,
+    action_icons, actions_js, ann, assets, assistant, fields_js, icons, manifest, panel, pi_html,
     plugin_dir, presets, presets_js, profiles, root,
 };
 
@@ -107,6 +107,14 @@ pub fn run_selected(out_dir: &Path, with_profiles: bool) -> Result<()> {
         for (path, entries) in &archives {
             pack(&out_dir.join(path), entries).with_context(|| format!("packing {path}"))?;
         }
+        let source = archives
+            .get(panel::SOURCE)
+            .with_context(|| format!("there is no {}", panel::SOURCE))?;
+        let layout = out_dir.join(panel::DEFAULT_LAYOUT);
+        std::fs::create_dir_all(layout.parent().expect("a file in the panel folder"))?;
+        std::fs::write(&layout, panel::layout(source)?)
+            .with_context(|| format!("writing {}", layout.display()))?;
+        println!("wrote {}", layout.display());
         for line in &bundles.summary {
             println!("wrote {line}");
         }

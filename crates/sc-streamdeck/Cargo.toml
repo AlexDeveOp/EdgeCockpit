@@ -41,11 +41,12 @@ png.workspace = true
 prost.workspace = true
 quick-xml.workspace = true
 resvg.workspace = true
+serde.workspace = true
 serde_json.workspace = true
 sysinfo.workspace = true
 thiserror.workspace = true
 tiny-skia.workspace = true
-tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "process", "rt-multi-thread", "sync", "time"] }
 tokio-tungstenite.workspace = true
 tonic = { workspace = true, features = ["channel"] }
 ttf-parser.workspace = true
@@ -62,6 +63,7 @@ enigo.workspace = true
 
 [dev-dependencies]
 sc-telemetry-mock.workspace = true
+tempfile = "3"
 # `test-util` is what lets the tick, the 5 s staleness timer and the emit-rate valve be tested on a
 # paused clock instead of by sleeping through them.
 tokio = { workspace = true, features = ["full", "test-util"] }

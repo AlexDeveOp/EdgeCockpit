@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>'EdgeCockpit'</title>
+		<link rel="icon" type="image/svg+xml" href="resources/icon.svg" />
+		<meta name="x-icue-property" content="dialPosition" data-label="tr('Dial screens')" data-type="tab-buttons" data-default="'auto'" data-values="[{'key':'auto','value':tr('Automatic')},{'key':'side','value':tr('Beside')},{'key':'bottom','value':tr('Below')}]" />
+		<meta name="x-icue-property" content="arrange" data-label="tr('Move by touch')" data-type="switch" data-default="false" />
+		<meta name="x-icue-property" content="backgroundColor" data-label="tr('Background')" data-type="color" data-default="'#000000'" />
+		<meta name="x-icue-property" content="backgroundMedia" data-label="tr('Image')" data-type="media-selector" data-filters="['*.png', '*.jpg', '*.jpeg', '*.gif', '*.bmp', '*.webm', '*.mp4', '*.mkv']" />
+		<meta name="x-icue-property" content="backgroundOpacity" data-label="tr('Background opacity')" data-type="slider" data-default="0" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+		<meta name="x-icue-property" content="keyColor" data-label="tr('Key color')" data-type="color" data-default="'#1B1F25'" />
+		<meta name="x-icue-property" content="keyOpacity" data-label="tr('Key opacity')" data-type="slider" data-default="70" data-min="0" data-max="100" data-step="1" data-unit-label="'%'" />
+		<meta name="x-icue-property" content="showBorders" data-label="tr('Borders')" data-type="switch" data-default="true" />
+		<meta name="x-icue-property" content="borderColor" data-label="tr('Border color')" data-type="color" data-default="'#2D343D'" />
+		<meta name="x-icue-property" content="arrowColor" data-label="tr('Dial button color')" data-type="color" data-default="'#8FB3D9'" />
+		<script type="application/json" id="x-icue-groups">
+		[
+			{ "title": "tr('Layout')", "properties": ["dialPosition", "arrange"], "info": "tr('Turn on Move by touch to drag screens and keys. Turn it off to play.')" },
+			{ "title": "tr('Widget background')", "properties": ["backgroundColor", "backgroundMedia", "backgroundOpacity"], "info": "tr('Opacity 0 shows the Xeneon wallpaper.')" },
+			{ "title": "tr('Keys and dials')", "properties": ["keyColor", "keyOpacity", "showBorders", "borderColor", "arrowColor"] }
+		]
+		</script>
+		<link rel="stylesheet" href="styles/widget.css" />
+	</head>
+	<body>
+		<div id="backdrop"><div id="media"></div></div>
+		<iframe id="panel" title="EdgeCockpit" hidden="hidden"></iframe>
+		<div id="notice"><img src="resources/icon.svg" alt="" /><p id="message"></p></div>
+		<script src="scripts/widget.js"></script>
+	</body>
+</html>

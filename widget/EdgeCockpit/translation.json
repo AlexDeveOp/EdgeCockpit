@@ -1,0 +1,46 @@
+{
+  "en": {
+    "translation": {
+      "Background": "Background",
+      "Image": "Image",
+      "Background opacity": "Background opacity",
+      "Key color": "Key color",
+      "Key opacity": "Key opacity",
+      "Borders": "Borders",
+      "Border color": "Border color",
+      "Dial button color": "Dial button color",
+      "Widget background": "Widget background",
+      "Keys and dials": "Keys and dials",
+      "Opacity 0 shows the Xeneon wallpaper.": "Opacity 0 shows the Xeneon wallpaper.",
+      "Layout": "Layout",
+      "Dial screens": "Dial screens",
+      "Automatic": "Automatic",
+      "Beside": "Beside",
+      "Below": "Below",
+      "Move by touch": "Move by touch",
+      "Turn on Move by touch to drag screens and keys. Turn it off to play.": "Turn on Move by touch to drag screens and keys. Turn it off to play."
+    }
+  },
+  "es": {
+    "translation": {
+      "Background": "Color de fondo",
+      "Image": "Imagen o vídeo",
+      "Background opacity": "Opacidad del fondo",
+      "Key color": "Color de las teclas",
+      "Key opacity": "Opacidad de las teclas",
+      "Borders": "Bordes",
+      "Border color": "Color de los bordes",
+      "Dial button color": "Color de las flechas de los diales",
+      "Widget background": "Fondo del widget",
+      "Keys and dials": "Teclas y diales",
+      "Opacity 0 shows the Xeneon wallpaper.": "Con opacidad 0 se ve el fondo de pantalla de la Xeneon.",
+      "Layout": "Disposición",
+      "Dial screens": "Pantallas de los diales",
+      "Automatic": "Automático",
+      "Beside": "Al lado",
+      "Below": "Debajo",
+      "Move by touch": "Mover con el dedo",
+      "Turn on Move by touch to drag screens and keys. Turn it off to play.": "Activa «Mover con el dedo» para arrastrar pantallas y teclas. Apágalo para jugar."
+    }
+  }
+}

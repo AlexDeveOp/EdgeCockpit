@@ -1,0 +1,14 @@
+{
+	"author": "AlexDeveOp",
+	"id": "io.github.alexdeveop.edgecockpit.panel",
+	"name": "EdgeCockpit",
+	"description": "36 keys and 6 dials with their touch strip for Star Citizen. Unofficial. Needs the EdgeCockpit plugin in the Stream Deck app.",
+	"version": "0.1.0",
+	"preview_icon": "resources/icon.svg",
+	"min_app_version": "5.54",
+	"min_framework_version": "1.10.0",
+	"os": [{ "platform": "windows" }],
+	"supported_devices": [{ "type": "dashboard_lcd", "features": ["sensor-screen"] }],
+	"interactive": true,
+	"permissions": [{ "type": "url", "domain": "localhost", "port": 2950 }]
+}

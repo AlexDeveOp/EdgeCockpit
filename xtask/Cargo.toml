@@ -9,6 +9,7 @@ publish.workspace = true
 
 [dependencies]
 anyhow.workspace = true
+base64.workspace = true
 clap.workspace = true
 # The key art: text drawn as Pillow drew it, so the pixels match the art it replaced.
 freetype-rs.workspace = true

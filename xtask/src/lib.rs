@@ -15,6 +15,7 @@ pub mod generate;
 pub mod icons;
 pub mod manifest;
 pub mod package;
+pub mod panel;
 pub mod pi_html;
 pub mod presets;
 pub mod presets_js;

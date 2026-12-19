@@ -16,6 +16,9 @@ sizes L and XL. EdgeCockpit gives that device the full 8x4 layout: all nine page
 Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning), the emote folders and automatic
 page switching.
 
+It also adds a **panel**: a virtual Stream Deck + XL with 36 keys and six dials with their touch strip,
+which the Stream Deck widget of iCUE can't show. It has its own iCUE widget and an editor.
+
 It installs next to the official plugin and doesn't replace it.
 
 ## Status
@@ -23,8 +26,9 @@ It installs next to the official plugin and doesn't replace it.
 Early development. There are no releases yet.
 
 - [x] 8x4 profile for the Xeneon Edge
-- [ ] Six dials with their touch strip on the Xeneon Edge, with their own iCUE widget and editor
-- [ ] Interface in Spanish
+- [x] Panel with 36 keys and six dials, with its own iCUE widget and editor (in testing)
+- [x] Panel, editor and widget in English and Spanish
+- [ ] Key labels and action settings in Spanish
 
 ## Requirements
 
@@ -42,12 +46,30 @@ Early development. There are no releases yet.
 The plugin reads the telemetry passphrase from your game profile. You can also enter it under
 **Global Plugin Settings** on any EdgeCockpit key.
 
+## The panel
+
+The plugin serves the panel on your PC, at `http://localhost:2950`. Only programs on your PC can reach it.
+
+- **On the Xeneon Edge:** import `EdgeCockpit.icuewidget` in iCUE with the **+** above the widget list,
+  and place it at size L or XL. Its settings change the background, the colors, where the dial screens
+  go and whether you can move things by touch.
+- **Editor:** open [http://localhost:2950/?edit](http://localhost:2950/?edit) in a browser to change,
+  swap or clear keys and dials. You can also export and import layouts, and choose the language.
+
+Slide on the strip to turn a dial, tap it for a touch and hold it for a long touch. The buttons turn
+and press the dial. The layout is saved in `%APPDATA%\EdgeCockpit`, apart from your Stream Deck keys, and
+the panel has its own global settings. To use another port, set the `EDGECOCKPIT_PANEL_PORT`
+environment variable; `0` turns the panel off. The widget only works with port 2950.
+
 If you use a phone with Stream Deck Mobile, use the official plugin: this fork changes that profile.
 
 ## You are in control
 
 A key or dial sends an action only when you press or turn it. Telemetry changes what a key shows and
 which page is open, and never sends an action. See [PRIVACY.md](PRIVACY.md) for the data it uses.
+
+Help and rules: [security](SECURITY.md) · [contributing](CONTRIBUTING.md) · [changes](CHANGELOG.md) ·
+[report a problem](https://github.com/AlexDeveOp/EdgeCockpit/issues)
 
 ## Build
 
@@ -59,6 +81,7 @@ source scripts/env.sh
 bash scripts/setup.sh      # once after cloning
 cargo test --workspace
 cargo xtask package        # writes dist/EdgeCockpit.streamDeckPlugin
+npx icuewidget-cli package widget/EdgeCockpit   # writes the iCUE widget
 ```
 
 [docs/UPSTREAM-README.md](docs/UPSTREAM-README.md) is the README of StarDeck v1.0.1. It describes the

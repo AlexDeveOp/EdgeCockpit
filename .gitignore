@@ -10,6 +10,8 @@ io.github.alexdeveop.edgecockpit.sdPlugin/sc-streamdeck.exe
 *.streamDeckProfile
 dist/
 io.github.alexdeveop.edgecockpit.sdPlugin/manifest.json
+io.github.alexdeveop.edgecockpit.sdPlugin/panel/default.json
+*.icuewidget
 io.github.alexdeveop.edgecockpit.sdPlugin/propertyinspector/fields.js
 io.github.alexdeveop.edgecockpit.sdPlugin/propertyinspector/actions.js
 io.github.alexdeveop.edgecockpit.sdPlugin/propertyinspector/presets.js
