@@ -1,39 +1,13 @@
 # Contributing
 
-Thank you for your interest in StarDeck.
+Issues and pull requests are welcome, in English or Spanish.
 
-## Contributor Agreement
+- Keep each pull request to one change, and say how you tested it.
+- Run `cargo fmt --check`, `cargo clippy --workspace --all-targets` and `cargo test --workspace`.
+- Add a line to [CHANGELOG.md](CHANGELOG.md).
+- Don't edit generated files. Change the source tables and run `cargo xtask generate`.
+- Don't add game art, logos, fonts or other material that you can't license.
+- Telemetry must never trigger a game action: sections 4 and 5 of the [LICENSE](LICENSE) apply.
+- Don't include passphrases, player names or other private data.
 
-You must sign the Contributor Agreement before you submit a pull
-request. Read it in [CLA.md](CLA.md). You sign it privately, not on the
-pull request. To get the signing form, email
-legal@cloudimperiumgames.com.
-
-You don't need to sign to download or fork StarDeck, or to open an
-issue.
-
-## License of contributions
-
-You keep ownership of your contribution. The Contributor Agreement
-grants Roberts Space Industries (RSI) and its group a license to use it.
-RSI distributes StarDeck, with your contribution, under the license in
-[LICENSE](LICENSE).
-
-## Assets
-
-Do not submit:
-
-- CIG art, icons, UI elements, fonts or logos that you did not get
-  from this repository.
-- Third-party art, icons, fonts or other assets that you do not have
-  the rights to contribute. For other third-party material, get RSI's
-  written approval first.
-- Secrets, credentials or private player data.
-
-## Pull requests
-
-- Keep each pull request to one change.
-- Describe what the change does and how you tested it.
-- Run `cargo xtask generate`, `cargo test --workspace`, `cargo fmt --check` and
-  `cargo clippy --workspace --all-targets` before you submit. See the README.
-- Do not edit generated files. Change the source tables and run `cargo xtask generate`.
+Contributions are shared under the same terms as the project.

@@ -2,25 +2,16 @@
 
 ## Report a vulnerability
 
-To report a security problem in StarDeck, email
-responsibledisclosure@cloudimperiumgames.com. Don't open a public issue
-or pull request for it.
+Report security problems in EdgeCockpit
+[privately on GitHub](https://github.com/AlexDeveOp/EdgeCockpit/security/advisories/new). Don't open a
+public issue. You get an answer within 7 days, and a fix or a plan within 30.
 
-Include:
+Include the version, what an attacker can do and the steps to reproduce it. Don't send your telemetry
+passphrase, account details or other private data, and remove them from logs.
 
-- the StarDeck version, from the Stream Deck app's plugin list;
-- what an attacker can do, and the steps to reproduce it;
-- any proof of concept, log or screenshot that shows it.
+If the problem is also in the official StarDeck plugin, report it to Cloud Imperium Games too, as
+[its security policy](https://github.com/cig-oss/sc-stardeck-plugin/blob/main/SECURITY.md) says.
 
-Don't send your telemetry passphrase, account details or other private
-data. Remove them from logs before you send them.
+## Supported versions
 
-## Scope
-
-StarDeck runs on your PC. It connects only to the game's telemetry
-service on the same PC (loopback) and to the Stream Deck app. Reports
-about the plugin, its settings, its connection to the game and the
-packages that Cloud Imperium Games distributes are in scope.
-
-To report a problem in Star Citizen itself, follow the instructions on
-the Roberts Space Industries website.
+Only the latest version gets fixes.

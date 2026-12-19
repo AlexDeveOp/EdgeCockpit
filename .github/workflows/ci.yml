@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  PROTOC_VERSION: "37.1"
+  PROTOC_SHA256: 45c8ba4bd45cee831504da9a1bd410e5c50e3a48bf658553de5586071e7640c0
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install protoc
+        run: |
+          curl -sSfL -o protoc.zip "https://github.com/protocolbuffers/protobuf/releases/download/v$PROTOC_VERSION/protoc-$PROTOC_VERSION-win64.zip"
+          echo "$PROTOC_SHA256 *protoc.zip" | sha256sum -c
+          unzip -q protoc.zip -d "$RUNNER_TEMP/protoc"
+          rm protoc.zip
+          cygpath -w "$RUNNER_TEMP/protoc/bin" >> "$GITHUB_PATH"
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - name: Format
+        run: cargo fmt --check
+      - name: Generate
+        run: source scripts/env.sh && bash scripts/setup.sh
+      - name: Lint
+        run: source scripts/env.sh && cargo clippy --locked --workspace --all-targets
+      - name: Test
+        run: source scripts/env.sh && cargo test --locked --workspace --no-fail-fast
