@@ -1,5 +1,5 @@
 # Stream Deck XL: page tabs in column 0, seven key columns, no dials.
-name = "StarDeck XL"
+name = "EdgeCockpit XL"
 deck = "xl"
 
 [[page]]

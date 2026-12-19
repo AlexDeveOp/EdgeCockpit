@@ -4,7 +4,7 @@
 #
 # SPDX-License-Identifier: LicenseRef-StarCitizen-Developer-Terms
 
-"""Writes THIRD_PARTY_LICENSES.md and THIRD_PARTY_NOTICES.txt for the StarDeck plugin binary.
+"""Writes THIRD_PARTY_LICENSES.md and THIRD_PARTY_NOTICES.txt for the EdgeCockpit plugin binary.
 
 Adapted from the same script in the Star Citizen SDK.
 
@@ -247,7 +247,7 @@ def write_table(rust: list[dict], npm: list[dict]) -> None:
     out = [
         "# Third-party licenses",
         "",
-        "The StarDeck plugin binary, `sc-streamdeck.exe`, contains the",
+        "The EdgeCockpit plugin binary, `sc-streamdeck.exe`, contains the",
         "third-party Rust crates in this file. The list comes from `Cargo.lock`.",
         "Build and test dependencies are not in the executable and are not in",
         "this list.",

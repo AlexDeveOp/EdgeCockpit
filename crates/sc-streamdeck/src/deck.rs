@@ -487,11 +487,11 @@ impl Plugin {
         if switches.is_empty() {
             self.deck
                 .logger()
-                .warn("Install profiles: no attached deck has a StarDeck profile in this build");
+                .warn("Install profiles: no attached deck has a EdgeCockpit profile in this build");
             return;
         }
         self.deck.logger().info(format!(
-            "Install profiles: switching {} deck(s) to their StarDeck profile, one at a time",
+            "Install profiles: switching {} deck(s) to their EdgeCockpit profile, one at a time",
             switches.len()
         ));
         if let Some(switch) = self.install.start(switches, tokio::time::Instant::now()) {
@@ -701,7 +701,7 @@ impl Plugin {
             "(unreadable)",
             &id,
             Err(AssistantError::InvalidArguments(
-                "StarDeck could not read this request".to_owned(),
+                "EdgeCockpit could not read this request".to_owned(),
             )),
             wrap,
         );
@@ -1417,7 +1417,7 @@ impl Plugin {
             None => self
                 .deck
                 .logger()
-                .debug(|| format!("page key {context}: deck {device} has no StarDeck pages")),
+                .debug(|| format!("page key {context}: deck {device} has no EdgeCockpit pages")),
         }
     }
 
@@ -1648,14 +1648,14 @@ impl Plugin {
         for device in plan.not_installed {
             if !self.launch_unknown_logged.contains(&device) {
                 self.deck.logger().info(format!(
-                    "deck {device} has not shown StarDeck yet; open it once or use Install"
+                    "deck {device} has not shown EdgeCockpit yet; open it once or use Install"
                 ));
                 self.launch_unknown_logged.insert(device);
             }
         }
         if !plan.switches.is_empty() {
             self.deck.logger().info(format!(
-                "opening StarDeck on {} deck(s) as the game starts",
+                "opening EdgeCockpit on {} deck(s) as the game starts",
                 plan.switches.len()
             ));
         }
@@ -1799,7 +1799,7 @@ impl Plugin {
         );
         self.deck.logger().debug(|| {
             format!(
-                "recording the decks that showed StarDeck: {:?}",
+                "recording the decks that showed EdgeCockpit: {:?}",
                 self.profiles.installed()
             )
         });
@@ -1868,12 +1868,12 @@ mod tests {
 
     #[test]
     fn describe_names_the_event_and_its_ids() {
-        let raw = r#"{"event":"willAppear","action":"com.cloudimperiumgames.stardeck.trigger",
+        let raw = r#"{"event":"willAppear","action":"io.github.alexdeveop.edgecockpit.trigger",
             "context":"ctx","device":"dev","payload":{}}"#;
         let event = serde_json::from_str::<Inbound>(raw).expect("captured shape");
         assert_eq!(
             describe(&event, raw),
-            "<- willAppear com.cloudimperiumgames.stardeck.trigger ctx"
+            "<- willAppear io.github.alexdeveop.edgecockpit.trigger ctx"
         );
     }
 

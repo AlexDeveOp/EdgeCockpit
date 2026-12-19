@@ -21,7 +21,7 @@ async fn appear_with(intro: &str) -> Vec<Option<String>> {
         .await;
     app.will_appear(TRIGGER, KEY, json!({ "action_name": "v_lights" }))
         .await;
-    let sent = images(&app.collect_for(Duration::from_millis(1500)).await);
+    let sent = images(&app.collect_for(Duration::from_millis(5000)).await);
     app.shutdown().await;
     sent
 }

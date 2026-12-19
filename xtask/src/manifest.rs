@@ -5,9 +5,9 @@ use serde::Serialize;
 
 use crate::catalog::Catalog;
 
-pub const PLUGIN_UUID: &str = "com.cloudimperiumgames.stardeck";
+pub const PLUGIN_UUID: &str = "io.github.alexdeveop.edgecockpit";
 
-pub const PLUGIN_NAME: &str = "StarDeck";
+pub const PLUGIN_NAME: &str = "EdgeCockpit";
 
 pub const GAME_EXES: &[&str] = &["StarCitizen.exe", "StarCitizenDev.exe"];
 
@@ -195,7 +195,7 @@ const KEY_TYPES: &[KeyType] = &[
     KeyType {
         id: "page-nav",
         name: "Profile Navigation",
-        tooltip: "Move between the pages of a StarDeck profile: a tab, home, next, previous or a page key.",
+        tooltip: "Move between the pages of a EdgeCockpit profile: a tab, home, next, previous or a page key.",
         controller: Controller::Keypad,
         states: SINGLE_SLOT,
         multi_action: false,
@@ -480,10 +480,11 @@ pub fn build(_catalog: &Catalog, declarations: &[crate::profiles::Declaration]) 
     let manifest = Manifest {
         name: PLUGIN_NAME.to_string(),
         version: version(),
-        author: "Cloud Imperium Games".to_string(),
+        author: "AlexDeveOp".to_string(),
         uuid: PLUGIN_UUID.to_string(),
-        description: "Ship telemetry and action triggers for Star Citizen. \
-                      Requires the in-game telemetry service to be enabled."
+        description: "Unofficial, independent fork of StarDeck for the Corsair Xeneon Edge. Ship \
+                      telemetry and action triggers for Star Citizen. Requires the in-game \
+                      telemetry service to be enabled."
             .to_string(),
         icon: "imgs/plugin".to_string(),
         category: CATEGORY.to_string(),

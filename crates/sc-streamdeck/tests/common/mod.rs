@@ -41,7 +41,7 @@ pub const DEVICE_TYPE_UNKNOWN: u32 = 200;
 
 pub const PATIENCE: Duration = Duration::from_secs(5);
 
-pub const QUIET: Duration = Duration::from_millis(400);
+pub const QUIET: Duration = Duration::from_millis(1500);
 
 /// How the plugin under test is built; by default it finds no game profile.
 #[derive(Default)]

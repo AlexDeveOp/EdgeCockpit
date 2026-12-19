@@ -24,8 +24,8 @@ const COUNT: usize = 8;
 // Compiled in, in [`Face`] order, so rendering does not depend on the plugin directory layout.
 static FONTS: [&[u8]; COUNT] = [
     include_bytes!("../../assets/fonts/SairaCondensed-SemiBold.ttf"),
-    include_bytes!("../../assets/fonts/AudimatMono-Bold.ttf"),
-    include_bytes!("../../assets/fonts/AudimatMono-Regular.ttf"),
+    include_bytes!("../../assets/fonts/B612Mono-Bold.ttf"),
+    include_bytes!("../../assets/fonts/B612Mono-Regular.ttf"),
     include_bytes!("../../assets/fonts/CIGGEOCON.otf"),
     include_bytes!("../../assets/fonts/Orbitron-Medium.ttf"),
     include_bytes!("../../assets/fonts/Electrolize-Regular.ttf"),

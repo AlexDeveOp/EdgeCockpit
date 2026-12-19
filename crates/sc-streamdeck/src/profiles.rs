@@ -337,7 +337,7 @@ impl ProfileSupervisor {
         switches
     }
 
-    /// Moves each enabled, installed deck that shows another profile onto its StarDeck profile.
+    /// Moves each enabled, installed deck that shows another profile onto its EdgeCockpit profile.
     pub fn launch_switches(&mut self) -> LaunchPlan {
         let mut plan = LaunchPlan::default();
         if !(self.enabled && self.on_launch) {
@@ -490,7 +490,7 @@ pub enum NavTarget {
     Next,
 }
 
-/// The page a deck shows within its StarDeck profile.
+/// The page a deck shows within its EdgeCockpit profile.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PageView {
     pub profile: &'static str,
@@ -555,7 +555,7 @@ impl ProfileSupervisor {
         }
     }
 
-    /// Moves `device` within its StarDeck profile, even to the page it shows; `None` when it has none.
+    /// Moves `device` within its EdgeCockpit profile, even to the page it shows; `None` when it has none.
     pub fn navigate(&mut self, device: &str, to: NavTarget, now: Instant) -> Option<Switch> {
         let view = *self.page_views().get(device)?;
         let count = u8::try_from(view.names.len())
@@ -655,7 +655,7 @@ mod tests {
     static TEST_PROFILES: &[DeckProfile] = &[
         DeckProfile {
             id: "full",
-            name: "StarDeck Full",
+            name: "EdgeCockpit Full",
             device_type: 12,
             pages: &[
                 "Flight",
@@ -674,26 +674,26 @@ mod tests {
         },
         DeckProfile {
             id: "small",
-            name: "StarDeck Small",
+            name: "EdgeCockpit Small",
             device_type: 7,
             pages: &["Flight", "On Foot", "Mining"],
             labels: &["PILOT", "SELF", "MINE"],
         },
         DeckProfile {
             id: "mid",
-            name: "StarDeck Mid",
+            name: "EdgeCockpit Mid",
             device_type: 0,
             pages: &["Flight", "Ship", "On Foot"],
             labels: &["PILOT", "SHIP", "SELF"],
         },
     ];
 
-    const FLIGHT: Target = ("StarDeck Full", 0);
-    const SHIP: Target = ("StarDeck Full", 1);
-    const ON_FOOT: Target = ("StarDeck Full", 4);
-    const MINING: Target = ("StarDeck Full", 6);
-    const SALVAGE: Target = ("StarDeck Full", 7);
-    const SCANNING: Target = ("StarDeck Full", 8);
+    const FLIGHT: Target = ("EdgeCockpit Full", 0);
+    const SHIP: Target = ("EdgeCockpit Full", 1);
+    const ON_FOOT: Target = ("EdgeCockpit Full", 4);
+    const MINING: Target = ("EdgeCockpit Full", 6);
+    const SALVAGE: Target = ("EdgeCockpit Full", 7);
+    const SCANNING: Target = ("EdgeCockpit Full", 8);
 
     fn supervisor_with(decks: &[(&str, DeviceType)]) -> ProfileSupervisor {
         let mut supervisor = ProfileSupervisor {
@@ -812,7 +812,7 @@ mod tests {
 
     fn on_full(page: u8) -> PlacedPage {
         PlacedPage {
-            profile: "StarDeck Full".to_owned(),
+            profile: "EdgeCockpit Full".to_owned(),
             page,
         }
     }
@@ -820,7 +820,7 @@ mod tests {
     fn switch_for(device: &str) -> Switch {
         Switch {
             device: device.to_owned(),
-            profile: "StarDeck Galleon",
+            profile: "EdgeCockpit Galleon",
             page: 0,
         }
     }
@@ -951,7 +951,7 @@ mod tests {
                 pilot(OperatorMode::Salvage),
             ],
         );
-        assert_eq!(targets(&decisions), vec![("StarDeck Small", 0)]);
+        assert_eq!(targets(&decisions), vec![("EdgeCockpit Small", 0)]);
         let missing: Vec<&String> = decisions
             .iter()
             .flat_map(|decision| &decision.missing_pages)
@@ -980,7 +980,7 @@ mod tests {
         let mut supervisor = supervisor_with(&[(DECK_A, SMALL)]);
         supervisor.set_rules(cockpit());
         let decisions = observe_all(&mut supervisor, &[walking(), flying(), walking(), flying()]);
-        assert_eq!(targets(&decisions), vec![("StarDeck Small", 1)]);
+        assert_eq!(targets(&decisions), vec![("EdgeCockpit Small", 1)]);
         assert_eq!(warnings(&decisions), 1);
 
         supervisor.set_rules(SwitchRules::default());
@@ -1003,10 +1003,10 @@ mod tests {
         assert_eq!(
             targets(&decisions),
             vec![
-                ("StarDeck Mid", 2),
+                ("EdgeCockpit Mid", 2),
                 ON_FOOT,
-                ("StarDeck Mid", 1),
-                ("StarDeck Full", 2)
+                ("EdgeCockpit Mid", 1),
+                ("EdgeCockpit Full", 2)
             ]
         );
         assert!(missing(&decisions).is_empty(), "{:?}", missing(&decisions));
@@ -1016,7 +1016,7 @@ mod tests {
     fn gunner_on_a_deck_without_either_page_stays_put() {
         let mut supervisor = supervisor_with(&[(DECK_A, SMALL)]);
         let decisions = observe_all(&mut supervisor, &[walking(), gunner(), walking(), gunner()]);
-        assert_eq!(targets(&decisions), vec![("StarDeck Small", 1)]);
+        assert_eq!(targets(&decisions), vec![("EdgeCockpit Small", 1)]);
         let warned = missing(&decisions);
         assert_eq!(warned.len(), 2, "{warned:?}");
         assert!(
@@ -1151,7 +1151,7 @@ mod tests {
         assert!(walk(&mut supervisor, &[frozen]).is_empty());
         assert_eq!(
             walk(&mut supervisor, &[walking()]),
-            vec![("StarDeck Full", 5)]
+            vec![("EdgeCockpit Full", 5)]
         );
     }
 
@@ -1198,7 +1198,7 @@ mod tests {
         let mut supervisor = supervisor_with(&[(DECK_A, FULL), (DECK_B, SMALL)]);
         assert_eq!(
             walk(&mut supervisor, &[walking()]),
-            vec![ON_FOOT, ("StarDeck Small", 1)]
+            vec![ON_FOOT, ("EdgeCockpit Small", 1)]
         );
     }
 
@@ -1248,7 +1248,7 @@ mod tests {
             supervisor.install_switches(),
             vec![Switch {
                 device: DECK_A.to_owned(),
-                profile: "StarDeck Full",
+                profile: "EdgeCockpit Full",
                 page: 4,
             }],
             "on foot before any context; the deck with no profile is left"
@@ -1446,15 +1446,17 @@ mod tests {
     #[test]
     fn a_placement_s_page_is_read_from_sd_profile_and_sd_page() {
         let galleon = |page| PlacedPage {
-            profile: "StarDeck Galleon".to_owned(),
+            profile: "EdgeCockpit Galleon".to_owned(),
             page,
         };
         assert_eq!(
-            placed_page(&serde_json::json!({ "sd_profile": "StarDeck Galleon", "sd_page": 3 })),
+            placed_page(&serde_json::json!({ "sd_profile": "EdgeCockpit Galleon", "sd_page": 3 })),
             Some(galleon(3))
         );
         assert_eq!(
-            placed_page(&serde_json::json!({ "sd_profile": "StarDeck Galleon", "sd_page": 900 })),
+            placed_page(
+                &serde_json::json!({ "sd_profile": "EdgeCockpit Galleon", "sd_page": 900 })
+            ),
             None
         );
         assert_eq!(placed_page(&serde_json::json!({ "sd_page": 3 })), None);
@@ -1578,7 +1580,7 @@ mod tests {
         let switch = supervisor
             .navigate(DECK_A, NavTarget::Page(5), start)
             .expect("a press on the current page's tab still switches");
-        assert_eq!((switch.profile, switch.page), ("StarDeck Full", 5));
+        assert_eq!((switch.profile, switch.page), ("EdgeCockpit Full", 5));
         assert!(
             !supervisor
                 .note_page(DECK_A, &on_full(5), start)
@@ -1802,8 +1804,8 @@ mod tests {
         assert_eq!(
             launch_targets(&plan),
             vec![
-                (DECK_A, ("StarDeck Small", 1)),
-                (DECK_B, ("StarDeck Mid", 2))
+                (DECK_A, ("EdgeCockpit Small", 1)),
+                (DECK_B, ("EdgeCockpit Mid", 2))
             ]
         );
         supervisor.set_rules(SwitchRules {

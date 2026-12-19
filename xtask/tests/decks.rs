@@ -2,7 +2,7 @@ use std::collections::{BTreeMap, BTreeSet};
 
 use xtask::decks::{self, Deck, Key, KeyKind, Page};
 
-const RAIL_DECKS: [&str; 2] = ["plus-xl", "xl"];
+const RAIL_DECKS: [&str; 3] = ["plus-xl", "xl", "mobile"];
 
 // The + pages by auto-switching only; the Neo pages with its own touch buttons.
 const NO_PAGE_KEYS: [&str; 2] = ["plus", "neo"];
@@ -88,7 +88,20 @@ fn every_deck_has_the_pages_the_brief_gives_it() {
         ("virtual", seven_pages()),
         ("mini", seven_pages()),
         ("neo", seven_pages()),
-        ("mobile", seven_pages()),
+        (
+            "mobile",
+            vec![
+                "Flight",
+                "Ship",
+                "Ship Weapons",
+                "Ship IFCS",
+                "On Foot",
+                "Social",
+                "Mining",
+                "Salvage",
+                "Scanning",
+            ],
+        ),
     ]);
     let decks = decks();
     let found: BTreeMap<&str, Vec<&str>> = decks
@@ -293,8 +306,15 @@ fn no_field_appears_twice_on_one_page() {
 }
 
 #[test]
-fn the_mobile_shows_the_mk2_pages() {
-    assert_eq!(deck("mobile").pages, deck("mk2").pages);
+fn the_xeneon_shows_the_xl_pages_and_folders() {
+    let (xeneon, xl) = (deck("mobile"), deck("xl"));
+    assert_eq!(xeneon.name, "EdgeCockpit Xeneon");
+    assert_eq!(
+        (xeneon.device.columns, xeneon.device.rows),
+        (xl.device.columns, xl.device.rows)
+    );
+    assert_eq!(xeneon.pages, xl.pages);
+    assert_eq!(xeneon.folders, xl.folders);
 }
 
 #[test]

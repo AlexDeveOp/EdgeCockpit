@@ -13,7 +13,7 @@ const WHITE: &str = "#ffffff";
 enum Art {
     /// A `tools/sc-icons` glyph, made tintable.
     Glyph(&'static str),
-    /// The brand badge, `tools/brand/stardeck_emblem.svg`.
+    /// The brand badge, `tools/brand/edgecockpit_emblem.svg`.
     Emblem,
     /// Line art in a 20 px box: white strokes on no fill.
     Drawn(&'static str),
@@ -143,7 +143,7 @@ fn compose(root: &Path, art: &Art) -> Result<String> {
             root,
             &format!("tools/sc-icons/{path}"),
         )?))?,
-        Art::Emblem => nested(&read(root, "tools/brand/stardeck_emblem.svg")?)?,
+        Art::Emblem => nested(&read(root, "tools/brand/edgecockpit_emblem.svg")?)?,
     };
     Ok(format!("{open}{body}</svg>"))
 }

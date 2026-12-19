@@ -12,12 +12,12 @@ members = [
 exclude = ["deckview"]
 
 [workspace.package]
-version = "1.0.1"
+version = "0.1.0"
 edition = "2021"
 rust-version = "1.95"
 publish = false
 license-file = "LICENSE"
-repository = "https://github.com/cig-oss/sc-stardeck-plugin"
+repository = "https://github.com/AlexDeveOp/EdgeCockpit"
 
 [workspace.dependencies]
 sc-telemetry-proto = { path = "crates/sc-telemetry-proto" }

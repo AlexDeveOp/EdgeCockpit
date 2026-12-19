@@ -2,7 +2,7 @@
 
 macro_rules! plugin_uuid {
     () => {
-        "com.cloudimperiumgames.stardeck"
+        "io.github.alexdeveop.edgecockpit"
     };
 }
 

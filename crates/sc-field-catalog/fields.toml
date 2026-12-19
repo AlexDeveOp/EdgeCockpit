@@ -1,4 +1,4 @@
-# fields.toml — the sole field registry for StarDeck, the Star Citizen Stream Deck plugin.
+# fields.toml — the sole field registry for EdgeCockpit, the Star Citizen Stream Deck plugin.
 #
 # Every value the plugin can display or mirror is one `[[field]]` entry here. `build.rs` in
 # `crates/sc-field-catalog` codegens this into a `&'static [FieldDef]`. Nothing else in the
@@ -56,7 +56,7 @@
 # A key's own thresholds replace them.
 #
 # Deliberately NOT in this catalog:
-#   - `EventsFrame` — consumed only by StarDeck's profile switching; no key type renders it.
+#   - `EventsFrame` — consumed only by EdgeCockpit's profile switching; no key type renders it.
 #   - `WeaponsFrame.preset_index` and `.settings.fallback_convergence_distance` — out of scope for v1.
 
 # =============================================================================
@@ -120,7 +120,7 @@ kind       = "Scalar"
 access     = "ReadOnly"
 precision  = 1
 transform  = { multiply = 3.6 }
-# StarDeck, not the viewer: quantum travel reads in the hundreds of millions of km/h, which
+# EdgeCockpit, not the viewer: quantum travel reads in the hundreds of millions of km/h, which
 # fills a key digit by digit. "1.25M" instead; 216 still reads "216".
 compact    = { style = "SiSuffix" }
 
@@ -863,7 +863,7 @@ precision  = 1
 low        = { warning = 50, danger = 25, critical = 10 }
 
 [[field]]
-# StarDeck, not the viewer: the game sends blood oxygen as 0..1, which read "1.0" at full.
+# EdgeCockpit, not the viewer: the game sends blood oxygen as 0..1, which read "1.0" at full.
 # Shown as a percentage instead. The bar still fills from current / max, so it is unchanged.
 id         = "oxygen"
 path       = "actor.vitals.oxygen"

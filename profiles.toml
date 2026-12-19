@@ -1,4 +1,4 @@
-# The decks StarDeck ships a profile for: one [[device]] row per deck.
+# The decks EdgeCockpit ships a profile for: one [[device]] row per deck.
 #
 # Each row's `id` names its deck file, `profiles/<id>.toml`, which holds the profile name and its
 # pages. A row with `twin_of` has no file: it shows that deck's pages without dials, under
@@ -104,7 +104,7 @@ model = "UI Stream Deck"
 profile_device_type = 11
 device_type = 11
 twin_of = "galleon"
-twin_name = "StarDeck Virtual"
+twin_name = "EdgeCockpit Virtual"
 
 [[device]]
 id = "mini"
@@ -128,10 +128,14 @@ profile_device_type = 9
 
 [[device]]
 id = "mobile"
-label = "Stream Deck Mobile"
-keys = 15
-columns = 5
-rows = 3
-# Model from one third-party source; unverified. Device type 3 from the schema; 5x3 as configured.
+label = "Xeneon Edge"
+keys = 32
+columns = 8
+rows = 4
+# The Stream Deck widget of Corsair iCUE is a virtual deck that reports the Stream Deck Mobile type.
+# At sizes L and XL it has 8x4 keys, so it shows the XL's pages. The type is 3 in the schema and was
+# observed from iCUE on a Xeneon Edge; the model is the one upstream used for the Mobile.
 model = "VSD/WiFi"
 profile_device_type = 3
+twin_of = "xl"
+twin_name = "EdgeCockpit Xeneon"

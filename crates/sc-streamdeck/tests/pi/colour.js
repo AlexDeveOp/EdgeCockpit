@@ -17,7 +17,7 @@ if (!dir) {
   throw new Error('usage: node colour.js <propertyinspector dir>');
 }
 
-const TRIGGER = 'com.cloudimperiumgames.stardeck.trigger';
+const TRIGGER = 'io.github.alexdeveop.edgecockpit.trigger';
 
 function buildDocument() {
   const root = new Element('#document');

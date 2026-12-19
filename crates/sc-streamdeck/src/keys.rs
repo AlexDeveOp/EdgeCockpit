@@ -173,112 +173,112 @@ mod tests {
     fn every_declared_action_uuid_maps_to_a_kind() {
         let expected = [
             (
-                "com.cloudimperiumgames.stardeck.trigger",
+                "io.github.alexdeveop.edgecockpit.trigger",
                 ActionKind::Trigger,
                 TRIGGER,
             ),
             (
-                "com.cloudimperiumgames.stardeck.state-toggle",
+                "io.github.alexdeveop.edgecockpit.state-toggle",
                 ActionKind::StateToggle,
                 STATE_TOGGLE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.gauge",
+                "io.github.alexdeveop.edgecockpit.gauge",
                 ActionKind::Gauge,
                 GAUGE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.annunciator",
+                "io.github.alexdeveop.edgecockpit.annunciator",
                 ActionKind::Annunciator,
                 ANNUNCIATOR,
             ),
             (
-                "com.cloudimperiumgames.stardeck.status",
+                "io.github.alexdeveop.edgecockpit.status",
                 ActionKind::Status,
                 STATUS,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-master-mode",
+                "io.github.alexdeveop.edgecockpit.encoder-master-mode",
                 ActionKind::EncoderMasterMode,
                 ENCODER_MASTER_MODE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-instruments",
+                "io.github.alexdeveop.edgecockpit.encoder-instruments",
                 ActionKind::EncoderInstruments,
                 ENCODER_INSTRUMENTS,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-navigation",
+                "io.github.alexdeveop.edgecockpit.encoder-navigation",
                 ActionKind::EncoderNavigation,
                 ENCODER_NAVIGATION,
             ),
             (
-                "com.cloudimperiumgames.stardeck.boost",
+                "io.github.alexdeveop.edgecockpit.boost",
                 ActionKind::Boost,
                 BOOST,
             ),
             (
-                "com.cloudimperiumgames.stardeck.master-mode",
+                "io.github.alexdeveop.edgecockpit.master-mode",
                 ActionKind::MasterMode,
                 MASTER_MODE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.operator-mode",
+                "io.github.alexdeveop.edgecockpit.operator-mode",
                 ActionKind::OperatorMode,
                 OPERATOR_MODE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.quantum-drive",
+                "io.github.alexdeveop.edgecockpit.quantum-drive",
                 ActionKind::QuantumDrive,
                 QUANTUM_DRIVE,
             ),
             (
-                "com.cloudimperiumgames.stardeck.page-nav",
+                "io.github.alexdeveop.edgecockpit.page-nav",
                 ActionKind::PageNav,
                 PAGE_NAV,
             ),
             (
-                "com.cloudimperiumgames.stardeck.mission",
+                "io.github.alexdeveop.edgecockpit.mission",
                 ActionKind::Mission,
                 MISSION,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-mission",
+                "io.github.alexdeveop.edgecockpit.encoder-mission",
                 ActionKind::EncoderMission,
                 ENCODER_MISSION,
             ),
             (
-                "com.cloudimperiumgames.stardeck.flight-instrument",
+                "io.github.alexdeveop.edgecockpit.flight-instrument",
                 ActionKind::FlightInstrument,
                 FLIGHT_INSTRUMENT,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-game",
+                "io.github.alexdeveop.edgecockpit.encoder-game",
                 ActionKind::EncoderGame,
                 ENCODER_GAME,
             ),
             (
-                "com.cloudimperiumgames.stardeck.ship-status",
+                "io.github.alexdeveop.edgecockpit.ship-status",
                 ActionKind::ShipStatus,
                 SHIP_STATUS,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-ship",
+                "io.github.alexdeveop.edgecockpit.encoder-ship",
                 ActionKind::EncoderShip,
                 ENCODER_SHIP,
             ),
             (
-                "com.cloudimperiumgames.stardeck.navigation",
+                "io.github.alexdeveop.edgecockpit.navigation",
                 ActionKind::Navigation,
                 NAVIGATION,
             ),
             (
-                "com.cloudimperiumgames.stardeck.pilot",
+                "io.github.alexdeveop.edgecockpit.pilot",
                 ActionKind::Pilot,
                 PILOT,
             ),
             (
-                "com.cloudimperiumgames.stardeck.encoder-pilot",
+                "io.github.alexdeveop.edgecockpit.encoder-pilot",
                 ActionKind::EncoderPilot,
                 ENCODER_PILOT,
             ),
@@ -295,25 +295,25 @@ mod tests {
     #[test]
     fn the_app_s_casing_of_a_uuid_does_not_matter() {
         assert_eq!(
-            ActionKind::from_uuid("COM.CloudImperiumGames.StarDeck.gauge"),
+            ActionKind::from_uuid("IO.GitHub.AlexDeveOp.EdgeCockpit.gauge"),
             ActionKind::Gauge
         );
         assert_eq!(
-            ActionKind::from_uuid("com.cloudimperiumgames.stardeck.trigger"),
+            ActionKind::from_uuid("io.github.alexdeveop.edgecockpit.trigger"),
             ActionKind::Trigger
         );
     }
 
     #[test]
     fn an_unknown_action_uuid_is_kept_verbatim() {
-        let kind = ActionKind::from_uuid("com.cloudimperiumgames.stardeck.something-new");
+        let kind = ActionKind::from_uuid("io.github.alexdeveop.edgecockpit.something-new");
         assert_eq!(
             kind.as_str(),
-            "com.cloudimperiumgames.stardeck.something-new"
+            "io.github.alexdeveop.edgecockpit.something-new"
         );
         assert!(!kind.is_implemented());
 
-        let retired = ActionKind::from_uuid("com.cloudimperiumgames.stardeck.game");
+        let retired = ActionKind::from_uuid("io.github.alexdeveop.edgecockpit.game");
         assert!(
             !retired.is_implemented(),
             "the Game key is the status action now"

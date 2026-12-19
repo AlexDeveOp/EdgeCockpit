@@ -437,8 +437,8 @@ fn the_virtual_bundle_is_the_galleon_s_keys_without_dial_slots() {
         }
         keys
     };
-    assert_eq!(keys("StarDeck Virtual"), keys("StarDeck Galleon"));
-    for page in bundles["StarDeck Virtual"].pages.values() {
+    assert_eq!(keys("EdgeCockpit Virtual"), keys("EdgeCockpit Galleon"));
+    for page in bundles["EdgeCockpit Virtual"].pages.values() {
         assert!(
             page["Controllers"]
                 .as_array()

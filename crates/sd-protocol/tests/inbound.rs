@@ -60,7 +60,7 @@ fn will_appear_on_an_encoder_parses_captured_frame() {
 
     assert_eq!(
         event.action,
-        "com.cloudimperiumgames.stardeck.encoder-selector"
+        "io.github.alexdeveop.edgecockpit.encoder-selector"
     );
     assert_eq!(
         event.payload,
@@ -144,7 +144,7 @@ fn key_down_parses_documented_shape() {
         panic!("expected keyDown");
     };
 
-    assert_eq!(event.action, "com.cloudimperiumgames.stardeck.trigger");
+    assert_eq!(event.action, "io.github.alexdeveop.edgecockpit.trigger");
     assert_eq!(
         event.payload.coordinates,
         Some(Coordinates { column: 3, row: 1 })
@@ -256,7 +256,7 @@ fn property_inspector_did_disappear_parses_documented_shape() {
         panic!("expected propertyInspectorDidDisappear");
     };
 
-    assert_eq!(event.action, "com.cloudimperiumgames.stardeck.trigger");
+    assert_eq!(event.action, "io.github.alexdeveop.edgecockpit.trigger");
 }
 
 #[test]
@@ -312,7 +312,7 @@ fn unrecognised_event_name_is_still_recoverable_for_logging() {
 #[test]
 fn unknown_controller_value_is_preserved_not_rejected() {
     let raw = json!({
-        "action": "com.cloudimperiumgames.stardeck.trigger",
+        "action": "io.github.alexdeveop.edgecockpit.trigger",
         "context": "ctx",
         "device": "dev",
         "event": "willAppear",

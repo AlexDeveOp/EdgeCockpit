@@ -124,24 +124,24 @@ fn every_schema_type_matches_the_reader_s_sample() {
 /// Readers that parse the option as their own default: `none` for the gauge look, `glass` for the
 /// settings table's dial reader, though these dials default to Phosphor in the Property Inspector.
 const READS_LIKE_UNSET: &[(&str, &str, &str)] = &[
-    ("com.cloudimperiumgames.stardeck.gauge", "visual", "none"),
+    ("io.github.alexdeveop.edgecockpit.gauge", "visual", "none"),
     (
-        "com.cloudimperiumgames.stardeck.encoder-navigation",
+        "io.github.alexdeveop.edgecockpit.encoder-navigation",
         "instr_style",
         "glass",
     ),
     (
-        "com.cloudimperiumgames.stardeck.encoder-game",
+        "io.github.alexdeveop.edgecockpit.encoder-game",
         "instr_style",
         "glass",
     ),
     (
-        "com.cloudimperiumgames.stardeck.encoder-mission",
+        "io.github.alexdeveop.edgecockpit.encoder-mission",
         "instr_style",
         "glass",
     ),
     (
-        "com.cloudimperiumgames.stardeck.encoder-pilot",
+        "io.github.alexdeveop.edgecockpit.encoder-pilot",
         "instr_style",
         "glass",
     ),
